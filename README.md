@@ -1,33 +1,117 @@
-# FastAPI + React Template
+# Lost & Found Platform
 
-FastAPI backend + Vite/React/TypeScript frontend, deployed to Vercel as one project.
+A web-based application designed to help users report lost belongings, publish found items, and manage item-related information through a centralized platform.
 
-```
-backend/    FastAPI app (routes under /api)
-frontend/   Vite + React + TypeScript
-vercel.json Vercel setup: /api/* goes to backend, everything else to frontend
+## Project Overview
+
+The Lost & Found Platform provides a centralized system where users can report lost or found items. It includes user authentication, role-based access control, item management, group management, and administrative functionality.
+
+The project is developed using React, TypeScript, FastAPI, and PostgreSQL. It is being migrated to Amazon Web Services (AWS) to improve its cloud deployment, scalability, and long-term sustainability.
+
+## Key Features
+
+- User registration and login
+- Authentication and authorization
+- Role-Based Access Control (RBAC)
+- Create, view, update, and delete item reports
+- Lost and found item categorization
+- Group management
+- Administrative dashboard
+- Database integration
+- Security and audit-related functionality
+
+## Technologies Used
+
+### Frontend
+- React
+- TypeScript
+- Vite
+- CSS
+
+### Backend
+- Python
+- FastAPI
+- REST API
+- Psycopg
+
+### Database
+- PostgreSQL
+- Supabase (existing database)
+
+### Cloud
+- Amazon Web Services (AWS) — migration target
+
+## Project Structure
+
+```text
+Lost-Found-Platform/
+├── backend/
+│   ├── admin/
+│   ├── auth/
+│   ├── crud/
+│   ├── models/
+│   ├── routers/
+│   ├── services/
+│   ├── tests/
+│   ├── main.py
+│   ├── requirements.txt
+│   └── schemas.py
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── services/
+│   │   ├── types/
+│   │   ├── App.tsx
+│   │   ├── index.css
+│   │   └── main.tsx
+│   ├── index.html
+│   └── package.json
+├── docs/
+│   ├── FINAL_REPORT.md
+│   ├── PRD.md
+│   ├── SRS.md
+│   └── TDD.md
+├── README.md
+├── LICENSE
+└── vercel.json
 ```
 
 ## Requirements
 
-- [Python](https://www.python.org/downloads/) 3.10+
-- [Node.js](https://nodejs.org/) 22+
+- Python 3.10+
+- Node.js 22+
+- npm
+- PostgreSQL database
 
-> On macOS/Linux, use `python3` instead of `python`.
+## Run Locally
 
-## Run locally
-
-**Backend** (terminal 1):
+### 1. Clone the Repository
 
 ```bash
+git clone https://github.com/tasfia-tarin/Lost-Found-Platform.git
+cd Lost-Found-Platform
+```
+
+### 2. Backend Setup
+
+```powershell
 cd backend
 python -m venv .venv
-.venv\Scripts\Activate.ps1      # macOS/Linux: source .venv/bin/activate
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+```
+
+Configure the required environment variables in a local `.env` file. Never upload credentials or secret keys to GitHub.
+
+Start the backend:
+
+```bash
 fastapi dev main.py
 ```
 
-**Frontend** (terminal 2):
+### 3. Frontend Setup
+
+Open another terminal:
 
 ```bash
 cd frontend
@@ -35,38 +119,34 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173 and click **Say hello**. Vite forwards `/api` requests to the backend on port 8000.
+Open the local URL displayed by Vite in your browser.
 
-To run it the way Vercel does instead, from the project root:
+## API Documentation
 
-```bash
-npm install -g vercel
-vercel dev -L
+When the backend is running, interactive API documentation is available at:
+
+```text
+http://localhost:8000/api/docs
 ```
 
-> Add new Python packages to `backend/requirements.txt`.
+## Cloud Migration Objective
 
-## Class exercise
+The project is being migrated to Amazon Web Services (AWS).
 
-Send an ID, name and email from React to FastAPI and show the reply.
+The migration aims to improve:
 
-1. In `backend/main.py`, uncomment the `EXERCISE (part 1)` block. Try `POST /api/user` at http://localhost:8000/docs.
-2. In `frontend/src/App.tsx`, uncomment `<UserForm />` and the `UserForm` function (`EXERCISE (part 2)`).
-3. Fill in the form at http://localhost:5173 and click **Send**.
+- Application availability
+- Scalability
+- Database reliability
+- Deployment flexibility
+- Long-term operational sustainability
 
-Try an invalid email (send it from `/docs`, since the browser blocks it in the form): FastAPI returns `422` without any extra code.
+The final AWS architecture, deployment configuration, and migration steps will be documented as part of the project submission.
 
-## Deploy to Vercel
+## Security
 
-1. Push the repo to GitHub.
-2. Go to https://vercel.com/new, import the repo and click **Deploy**. Keep **Root Directory** as `./`.
-
-Every push to `main` redeploys automatically. Or deploy from your machine with `vercel --prod`.
-
-## Troubleshooting
-
-- **"Running scripts is disabled" in PowerShell:** run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
-- **`fastapi` not found:** activate the virtual environment first.
-- **`Request failed: 500` in the app:** the backend isn't running.
-- **App at localhost:8000 shows an old version:** delete `frontend/dist`.
-- **Vercel build fails:** check **Build Logs** in the Vercel dashboard, and make sure `npm run build` works in `frontend/`.
+- Authentication and authorization
+- Role-Based Access Control
+- Environment-based configuration
+- Protected database credentials
+- Secret files
